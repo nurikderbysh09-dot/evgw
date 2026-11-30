@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 практикалык темалар</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #f8f8fc;
+    color: #19192e;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 27px;
+    border-left: 5px solid #7950e8;
+    padding-left: 12px;
+}
+
+header p {
+    color: #555;
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e8e6f0;
+    border-radius: 17px;
+    padding: 15px;
+    box-shadow: 0 3px 12px #00000008;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.number {
+    width: 37px;
+    height: 30px;
+    border-radius: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.n1 {background:#8050e9;}
+.n2 {background:#2196ed;}
+.n3 {background:#24b991;}
+.n4 {background:#f49a28;}
+.n5 {background:#6276ed;}
+.n6 {background:#20b99a;}
+.n7 {background:#e86bad;}
+
+.icon {
+    font-size: 48px;
+    text-align: center;
+    margin: 12px 0;
+}
+
+.card h2 {
+    font-size: 17px;
+    min-height: 42px;
+    margin: 5px 0;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555;
+    min-height: 60px;
+}
+
+.more {
+    margin-top: auto;
+    width: 100%;
+    padding: 11px 5px;
+    background: #f7f4ff;
+    border: 1px solid #d9d0f1;
+    border-radius: 11px;
+    color: #7044cf;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.more:hover {
+    background: #e9e1ff;
+}
+
+/* Полноэкранное окно */
+
+.fullscreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #f8f8fc;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+.fullscreen.show {
+    display: block;
+    animation: appear .3s ease;
+}
+
+.full-content {
+    max-width: 900px;
+    margin: 55px auto;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.full-content h1 {
+    color: #7651e8;
+    font-size: 30px;
+}
+
+.full-content h2 {
+    color: #7651e8;
+}
+
+.full-content h3 {
+    color: #7651e8;
+}
+
+.full-content pre {
+    background: #222235;
+    color: #a9e8c1;
+    padding: 18px;
+    border-radius: 12px;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+.close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #7651e8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.task {
+    background: #eee9ff;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 1200px) {
+    .cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        display: block;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card h2 {
+        font-size: 15px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .fullscreen {
+        padding: 15px;
+    }
+
+    .full-content {
+        margin-top: 65px;
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>7 практикалык темалар</h1>
+    <p>Ар бир бөлүмдү ачып, негизги түшүнүктөрдү жана тапшырманы караңыз.</p>
+</header>
+
+<div class="cards">
+
+<!-- 1 -->
+<div class="card">
+    <div class="number n1">01</div>
+    <div class="icon">🧊</div>
+    <h2>Flexbox негиздери</h2>
+    <p class="description">Контейнер, item, axis жана alignment.</p>
+    <button class="more" onclick="openTopic(0)">Көбүрөөк ⌄</button>
+</div>
+
+<!-- 2 -->
+<div class="card">
+    <div class="number n2">02</div>
+    <div class="icon">▥</div>
+    <h2>Flexbox layout</h2>
+    <p class="description">Responsive торлор жана карточкалар.</p>
+    <button class="more" onclick="openTopic(1)">Көбүрөөк ⌄</button>
+</div>
+
+<!-- 3 -->
+<div class="card">
+    <div class="number n3">03</div>
+    <div class="icon">🪄</div>
+    <h2>CSS анимациялар</h2>
+    <p class="description">Hover, өтүүлөр жана keyframes.</p>
+    <button class="more" onclick="openTopic(2)">Көбүрөөк ⌄</button>
+</div>
+
+<!-- 4 -->
+<div class="card">
+    <div class="number n4">04</div>
+    <div class="icon">⚙️</div>
+    <h2>CSS Custom Properties</h2>
+    <p class="description">Өзгөрмөлөр жана дизайн системасы.</p>
+    <button class="more" onclick="openTopic(3)">Көбүрөөк ⌄</button>
+</div>
+
+<!-- 5 -->
+<div class="card">
+    <div class="number n5">05</div>
+    <div class="icon">🌙</div>
+    <h2>Light / Dark темалары</h2>
+    <p class="description">Түстөрдү которуу жана тема.</p>
+    <button class="more" onclick="openTopic(4)">Көбүрөөк ⌄</button>
+</div>
+
+<!-- 6 -->
+<div class="card">
+    <div class="number n6">06</div>
+    <div class="icon">📱</div>
+    <h2>Responsive дизайн</h2>
+    <p class="description">Mobile-first жана адаптивдүү layout.</p>
+    <button class="more" onclick="openTopic(5)">Көбүрөөк ⌄</button>
+</div>
+
+<!-- 7 -->
+<div class="card">
+    <div class="number n7">07</div>
+    <div class="icon">👥</div>
+    <h2>UX визуалдык оптималдаштыруу</h2>
+    <p class="description">Контраст, иерархия жана жеткиликтүүлүк.</p>
+    <button class="more" onclick="openTopic(6)">Көбүрөөк ⌄</button>
+</div>
+
+</div>
+
+<!-- Толук экран -->
+
+<div class="fullscreen" id="fullscreen">
+
+    <button class="close" onclick="closeTopic()">
+        ✕ Жабуу
+    </button>
+
+    <div class="full-content" id="fullContent"></div>
+
+</div>
+
+<script>
+
+// Темалардын толук маалыматтары
+
+let topics = [
+
+{
+title: "01. Flexbox негиздери",
+description: "Flexbox — CSS технологиясы. Ал элементтерди бир катарга же мамычага жайгаштырууга жардам берет.",
+content: `
+<h2>Негизги түшүнүктөр</h2>
+<p><b>Container</b> — элементтерди камтыган негизги контейнер.</p>
+<p><b>Items</b> — контейнердин ичиндеги элементтер.</p>
+<p><b>Axis</b> — элементтердин жайгашуу багыты.</p>
+<p><b>Alignment</b> — элементтерди тегиздөө.</p>
+
+<h2>CSS мисалы</h2>
+<pre>
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+</pre>
+
+<h2>Flexbox касиеттери</h2>
+<p>display: flex — Flexbox иштетет.</p>
+<p>justify-content — горизонталдык тегиздөө.</p>
+<p>align-items — вертикалдык тегиздөө.</p>
+<p>flex-direction — багытты өзгөртүү.</p>
+`,
+task: "Үч блок түзүп, аларды бир катарга жайгаштыр."
+},
+
+{
+title: "02. Flexbox Layout",
+description: "Layout — сайттагы элементтердин жайгашуу системасы.",
+content: `
+<h2>Grid деген эмне?</h2>
+<p>CSS Grid сайтты катарларга жана колонкаларга бөлүп жайгаштырууга жардам берет.</p>
+
+<h2>Негизги касиеттер</h2>
+<p>display: grid — Grid системасын иштетет.</p>
+<p>grid-template-columns — колонкаларды түзөт.</p>
+<p>gap — элементтердин ортосундагы аралык.</p>
+
+<h2>CSS мисалы</h2>
+<pre>
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+</pre>
+`,
+task: "Үч колонкадан турган карточкалардын дизайнын түз."
+},
+
+{
+title: "03. CSS анимациялар",
+description: "CSS Animation элементтерге кыймыл жана визуалдык эффект берет.",
+content: `
+<h2>Анимация деген эмне?</h2>
+<p>Анимация — элементтин убакыттын өтүшү менен өзгөрүшү.</p>
+
+<h2>Негизги касиеттер</h2>
+<p>animation — анимацияны иштетет.</p>
+<p>transition — өзгөрүүнү жумшартат.</p>
+<p>transform — элементтин абалын өзгөртөт.</p>
+<p>@keyframes — анимациянын этаптарын аныктайт.</p>
+
+<h2>CSS мисалы</h2>
+<pre>
+@keyframes move {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(100px);
+    }
+}
+
+.box {
+    animation: move 2s infinite alternate;
+}
+</pre>
+`,
+task: "Блокко 2 секунддук кыймыл анимациясын кош."
+},
+
+{
+title: "04. CSS Custom Properties",
+description: "CSS өзгөрмөлөрү — стилдерди бир жерден башкаруу мүмкүнчүлүгү.",
+content: `
+<h2>CSS өзгөрмөлөрү деген эмне?</h2>
+<p>CSS Custom Properties — түстөрдү, өлчөмдөрдү жана башка маанилерди өзгөрмөлөргө сактоо ыкмасы.</p>
+
+<h2>Мисал</h2>
+<pre>
+:root {
+    --main-color: purple;
+    --size: 20px;
+}
+
+h1 {
+    color: var(--main-color);
+    font-size: var(--size);
+}
+</pre>
+
+<h2>Артыкчылыктары</h2>
+<p>• Кодду башкаруу оңой.</p>
+<p>• Түстөрдү тез өзгөртүүгө болот.</p>
+<p>• Бир өзгөрмөнү көп жерде колдонууга болот.</p>
+`,
+task: "Сайттын негизги түсүн CSS өзгөрмөсү аркылуу өзгөрт."
+},
+
+{
+title: "05. Light / Dark темалары",
+description: "Сайттын жарык жана караңгы режимдери.",
+content: `
+<h2>Light Mode</h2>
+<p>Жарык фон жана кара текст колдонулат.</p>
+
+<h2>Dark Mode</h2>
+<p>Караңгы фон жана ачык текст колдонулат.</p>
+
+<h2>CSS мисалы</h2>
+<pre>
+body {
+    background: white;
+    color: black;
+}
+
+body.dark {
+    background: #222;
+    color: white;
+}
+</pre>
+
+<h2>JavaScript мисалы</h2>
+<pre>
+function changeTheme() {
+    document.body.classList.toggle("dark");
+}
+</pre>
+`,
+task: "Сайтка жарык жана караңгы режимди которуучу баскыч кош."
+},
+
+{
+title: "06. Responsive дизайн",
+description: "Сайттын телефонго, планшетке жана компьютерге ылайыкташуусу.",
+content: `
+<h2>Responsive дизайн деген эмне?</h2>
+<p>Responsive дизайн экрандын өлчөмүнө жараша сайттын көрүнүшүн өзгөртөт.</p>
+
+<h2>Негизги түшүнүктөр</h2>
+<p>Mobile-first — биринчи телефон үчүн долбоорлоо.</p>
+<p>Media Query — экрандын өлчөмүнө жараша стиль өзгөртүү.</p>
+<p>max-width — максималдуу туурасы.</p>
+
+<h2>CSS мисалы</h2>
+<pre>
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</pre>
+`,
+task: "Сайтты телефон жана компьютер үчүн ылайыкташтыр."
+},
+
+{
+title: "07. UX визуалдык оптималдаштыруу",
+description: "UX — колдонуучунун сайт менен иштөөдөгү тажрыйбасы.",
+content: `
+<h2>Негизги түшүнүктөр</h2>
+<p><b>Контраст</b> — текст менен фондун айырмасы.</p>
+<p><b>Иерархия</b> — маалыматты маанилүүлүгүнө жараша көрсөтүү.</p>
+<p><b>Жеткиликтүүлүк</b> — сайтты ар кандай колдонуучуларга ыңгайлаштыруу.</p>
+
+<h2>Жакшы UX үчүн</h2>
+<p>• Түшүнүктүү меню.</p>
+<p>• Окууга жеңил текст.</p>
+<p>• Көрүнүктүү баскычтар.</p>
+<p>• Ыңгайлуу навигация.</p>
+
+<h2>CSS мисалы</h2>
+<pre>
+button {
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</pre>
+`,
+task: "Колдонуучуга түшүнүктүү жана окууга жеңил сайттын дизайнын түз."
+}
+
+];
+
+// Теманы ачуу
+
+function openTopic(index) {
+
+    let topic = topics[index];
+
+    document.getElementById("fullContent").innerHTML = `
+        <h1>${topic.title}</h1>
+
+        <p>${topic.description}</p>
+
+        ${topic.content}
+
+        <div class="task">
+            <h2>📝 Практикалык тапшырма</h2>
+            <p>${topic.task}</p>
+        </div>
+    `;
+
+    document.getElementById("fullscreen")
+        .classList.add("show");
+
+    document.body.style.overflow = "hidden";
+}
+
+// Теманы жабуу
+
+function closeTopic() {
+
+    document.getElementById("fullscreen")
+        .classList.remove("show");
+
+    document.body.style.overflow = "";
+}
+
+// Escape баскычы менен жабуу
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeTopic();
+    }
+});
+
+</script>
+
+</body>
+</html>
